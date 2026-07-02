@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十二年期壽險商品佣金率大解析</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+  <style>
+    :root {
+      --accent:  #e8643a;   /* 橘紅 */
+      --accent2: #4fc3f7;   /* 青色 */
+      --success: #81c784;   /* 綠色 */
+      --warn:    #ffb74d;   /* 琥珀色 */
+      --highlight: #ff5252; /* 鮮紅高亮 */
+    }
+
+    .reveal {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .reveal h1 { font-size: 2.0em; line-height: 1.2; }
+    .reveal h2 { font-size: 1.4em; color: var(--accent2); margin-bottom: 0.5em; }
+    .reveal h3 { font-size: 1.0em; color: #fff; }
+    .reveal .progress { color: var(--accent); }
+    
+    /* === Tables style === */
+    .reveal table {
+      font-size: 0.4em;
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .reveal table th {
+      background: rgba(79, 195, 247, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--accent2);
+      font-weight: bold;
+      text-align: center;
+      padding: 6px 10px;
+    }
+    .reveal table td {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .reveal table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    
+    /* === Highlighting === */
+    .highlight-row {
+      background: rgba(255, 82, 82, 0.1) !important;
+    }
+    .highlight-text {
+      color: var(--highlight) !important;
+      font-weight: bold !important;
+    }
+    
+    /* === Cover === */
+    .title-slide { text-align: center; }
+    .title-slide .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.5em;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.0em;
+      font-weight: 600;
+    }
+    .title-slide .subtitle { font-size: 0.7em; color: #ccc; margin-top: 0.5em; }
+    .title-slide .author { margin-top: 1.8em; font-size: 0.45em; color: #999; }
+    
+    /* === Stat cards === */
+    .stat-row { display: flex; gap: 15px; justify-content: center; margin-top: 0.6em; }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: center;
+      flex: 1;
+    }
+    .stat-card .num { font-size: 1.5em; font-weight: 800; color: var(--accent2); line-height: 1.1; }
+    .stat-card .num.highest { color: var(--highlight); }
+    .stat-card .company { font-size: 0.4em; color: #aaa; margin-top: 4px; }
+    .stat-card .label { font-size: 0.4em; font-weight: bold; color: #fff; margin-top: 6px; }
+
+    /* === Slide footer/header === */
+    .slide-footer {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      font-size: 0.35em;
+      color: #777;
+    }
+    
+    .scrollable-slide-container {
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    /* Scrollbar style */
+    .scrollable-slide-container::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scrollable-slide-container::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.02);
+    }
+    .scrollable-slide-container::-webkit-scrollbar-thumb {
+      background: rgba(79, 195, 247, 0.3);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Slide 1: Cover -->
+    <section data-background-image="images/cover.jpg" data-background-opacity="0.35" data-background-size="cover">
+      <div class="title-slide">
+        <div class="tag">問大師家族辦公室 · 財務規劃專題</div>
+        <h1>十二年期壽險商品<br/>佣金率大解析</h1>
+        <p class="subtitle">五大壽險公司 12 年期商品首年佣金與續期利益比較</p>
+        <p class="author">分析團隊：Antigravity | 報告日期：2026年7月</p>
+      </div>
+    </section>
+
+    <!-- Slide 2: VIZ Comparison -->
+    <section>
+      <h2>跨公司首年實際佣金率對決</h2>
+      <p style="font-size: 0.45em; color: #aaa; margin-top: -10px;">初年度服務報酬率 (FYC%) = 業績換算率 × 40%</p>
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="company">元大人壽 (最高)</div>
+          <div class="num num highest">26.80%</div>
+          <div class="label" title="金傳家美元利率變動型終身壽險">金傳家美元利率變動型終身壽險</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">全球人壽</div>
+          <div class="num num">22.40%</div>
+          <div class="label" title="美富88利率變動型美元終身壽險(定額給付型)">美富88利率變動型美元終身壽險(定額給付型)</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">遠雄人壽</div>
+          <div class="num num">21.20%</div>
+          <div class="label" title="傳富聚鑫利率變動型終身壽險">傳富聚鑫利率變動型終身壽險</div>
+        </div>
+        <div class="stat-card">
+          <div class="company">保誠人壽</div>
+          <div class="num num">20.40%</div>
+          <div class="label" title="鑫發達外幣終身壽險(定額給付型)">鑫發達外幣終身壽險(定額給付型)</div>
+        </div>
+      </div>
+      <div style="margin-top: 1.5em; font-size: 0.48em; color: #ccc; line-height: 1.6; text-align: left; padding: 0 40px;">
+        <ul>
+          <li>🏆 <strong>全場最高</strong>：<span class="highlight-text">元大人壽 - 金傳家美元利率變動型終身壽險 (代號 QT)</span> 實際首年佣金率達 <strong>26.80%</strong>。</li>
+          <li>📊 <strong>分析特點</strong>：本列表呈現繳費期間為 12 年期（或含 12 年期範圍）之主要壽險商品。</li>
+        </ul>
+      </div>
+      <div class="slide-footer">問大師家族辦公室 - 十二年期壽險商品佣金率分析</div>
+    </section>
+
+    <!-- Slide: 保誠人壽 -->
+    <section>
+      <h2>保誠人壽 12年期商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th>商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>年齡</th>
+              <th>年期</th>
+              <th>業績換算率</th>
+              <th>首年實際(FYC%)</th>
+              <th>續2</th>
+              <th>續3</th>
+              <th>續4</th>
+              <th>續5</th>
+              <th>續6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>珍心愛護防癌健康保險</td>
+              <td><code>ACCRTB3</code></td>
+              <td>2025/10/27</td>
+              <td>-</td>
+              <td>12</td>
+              <td>26.00%</td>
+              <td>10.40%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美年鑽外幣終身保險(定期給付型)</td>
+              <td><code>ACLPEU25</code></td>
+              <td>2025/04/18</td>
+              <td>-</td>
+              <td>12</td>
+              <td>40.00%</td>
+              <td>16.00%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>鑫發達外幣終身壽險(定額給付型)</td>
+              <td><code>ARLPLU60</code></td>
+              <td>2025/04/18</td>
+              <td>-</td>
+              <td>12</td>
+              <td class='highlight-text'>51.00%</td>
+              <td class='highlight-text'>20.40%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿美元豁免保險費保險附約甲型</td>
+              <td><code>CWPNTR3</code></td>
+              <td>2025/01/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>34.00%</td>
+              <td>13.60%</td>
+              <td>4.00%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿美元豁免保險費健康保險附約乙型</td>
+              <td><code>CWPNTR4</code></td>
+              <td>2025/01/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>34.00%</td>
+              <td>13.60%</td>
+              <td>4.00%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">保誠人壽 共 5 款商品，首年最高實際佣金率為 20.40%</div>
+    </section>
+
+    <!-- Slide: 元大人壽 -->
+    <section>
+      <h2>元大人壽 12年期商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th>商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>年齡</th>
+              <th>年期</th>
+              <th>業績換算率</th>
+              <th>首年實際(FYC%)</th>
+              <th>續2</th>
+              <th>續3</th>
+              <th>續4</th>
+              <th>續5</th>
+              <th>續6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>真億達利率變動型終身壽險</td>
+              <td><code>JY</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>54.00%</td>
+              <td>21.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫達利率變動型增額終身壽險</td>
+              <td><code>LL</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>38.00%</td>
+              <td>15.20%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新真心豁免保險費附約</td>
+              <td><code>WQ</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>元大臻旺美元利率變動型終身壽險</td>
+              <td><code>WO</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>承億達美元利率變動型終身壽險</td>
+              <td><code>KY</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>52.00%</td>
+              <td>20.80%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>旺傳富美元利率變動型終身壽險</td>
+              <td><code>BT</code></td>
+              <td>2025/04/15</td>
+              <td>-</td>
+              <td>12</td>
+              <td>64.00%</td>
+              <td>25.60%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金美寶美元利率變動型終身壽險</td>
+              <td><code>BE</code></td>
+              <td>2025/04/09</td>
+              <td>-</td>
+              <td>12</td>
+              <td>56.00%</td>
+              <td>22.40%</td>
+              <td>4.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>金傳家美元利率變動型終身壽險</td>
+              <td><code>QT</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td class='highlight-text'>67.00%</td>
+              <td class='highlight-text'>26.80%</td>
+              <td>1.60%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美旺達美元利率變動型增額終身壽險</td>
+              <td><code>QM</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>48.00%</td>
+              <td>19.20%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>龍億達美元利率變動型終身壽險</td>
+              <td><code>KO</code></td>
+              <td>2024/12/18</td>
+              <td>-</td>
+              <td>12</td>
+              <td>56.00%</td>
+              <td>22.40%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>鑫優利美元利率變動型終身壽險</td>
+              <td><code>QZ</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>34.00%</td>
+              <td>13.60%</td>
+              <td>1.60%</td>
+              <td>1.60%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新美心美元豁免保險費附約</td>
+              <td><code>WN</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>大利元滿變額萬能壽險</td>
+              <td><code>WM</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+              <td>4.00%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">元大人壽 共 13 款商品，首年最高實際佣金率為 26.80%</div>
+    </section>
+
+    <!-- Slide: 全球人壽 -->
+    <section>
+      <h2>全球人壽 12年期商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th>商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>年齡</th>
+              <th>年期</th>
+              <th>業績換算率</th>
+              <th>首年實際(FYC%)</th>
+              <th>續2</th>
+              <th>續3</th>
+              <th>續4</th>
+              <th>續5</th>
+              <th>續6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>1314金利旺盛利率變動型終身壽險(定額給付型)</td>
+              <td><code>QRS</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>36.00%</td>
+              <td>14.40%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>88鑫傳承利率變動型終身壽險(定額給付型)</td>
+              <td><code>QDW</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>53.00%</td>
+              <td>21.20%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>台富88利率變動型終身壽險(定額給付型)</td>
+              <td><code>QPW</code></td>
+              <td>2025/03/03</td>
+              <td>-</td>
+              <td>12</td>
+              <td>53.00%</td>
+              <td>21.20%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>豪享樂退利率變動型終身壽險(定額給付型)</td>
+              <td><code>QMS</code></td>
+              <td>2024/11/25</td>
+              <td>-</td>
+              <td>12~19</td>
+              <td>54.00%</td>
+              <td>21.60%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>安心無慮終身壽險附約(實物給付型)</td>
+              <td><code>XDT</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+              <td>2.40%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>定期壽險附約</td>
+              <td><code>QTR</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>5.00%</td>
+              <td>3.00%</td>
+              <td>3.00%</td>
+              <td>3.00%</td>
+              <td>3.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>1314美好旺盛利率變動型美元增額終身壽險(定額給付型)</td>
+              <td><code>FVS</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>38.00%</td>
+              <td>15.20%</td>
+              <td>1.60%</td>
+              <td>1.60%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>88美傳承利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FDW</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>52.00%</td>
+              <td>20.80%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美利樂沛利率變動型美元還本終身保險(定額給付型)</td>
+              <td><code>FMP</code></td>
+              <td>2024/11/25</td>
+              <td>-</td>
+              <td>12</td>
+              <td>44.00%</td>
+              <td>17.60%</td>
+              <td>9.00%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>美富88利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FYW</code></td>
+              <td>2025/03/31</td>
+              <td>-</td>
+              <td>12</td>
+              <td class='highlight-text'>56.00%</td>
+              <td class='highlight-text'>22.40%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>美滿樂退利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FMS</code></td>
+              <td>2025/09/01</td>
+              <td>-</td>
+              <td>12~19</td>
+              <td class='highlight-text'>56.00%</td>
+              <td class='highlight-text'>22.40%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>豪美樂利利率變動型美元終身壽險(定額給付型)</td>
+              <td><code>FKD</code></td>
+              <td>2025/11/24</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>1.60%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美元豁免保險費健康保險附約</td>
+              <td><code>F18</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">全球人壽 共 13 款商品，首年最高實際佣金率為 22.40%</div>
+    </section>
+
+    <!-- Slide: 遠雄人壽 -->
+    <section>
+      <h2>遠雄人壽 12年期商品佣金表</h2>
+      <div class="scrollable-slide-container">
+        <table>
+          <thead>
+            <tr>
+              <th>商品名稱</th>
+              <th>代號</th>
+              <th>起賣日</th>
+              <th>年齡</th>
+              <th>年期</th>
+              <th>業績換算率</th>
+              <th>首年實際(FYC%)</th>
+              <th>續2</th>
+              <th>續3</th>
+              <th>續4</th>
+              <th>續5</th>
+              <th>續6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>美滿金享優2利率變動型增額終身壽險</td>
+              <td><code>WU1</code></td>
+              <td>2025/10/31</td>
+              <td>-</td>
+              <td>12</td>
+              <td>38.00%</td>
+              <td>15.20%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr class='highlight-row'>
+              <td style='text-align: left; font-weight: bold;'>傳富聚鑫利率變動型終身壽險</td>
+              <td><code>WH1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td class='highlight-text'>53.00%</td>
+              <td class='highlight-text'>21.20%</td>
+              <td>0.80%</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>新意大力終身傷害保險</td>
+              <td><code>XJ1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金好心豁免保險費附約</td>
+              <td><code>HF1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>18.00%</td>
+              <td>7.20%</td>
+              <td>1.50%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金安心豁免保險費附約</td>
+              <td><code>HB4</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>18.00%</td>
+              <td>7.20%</td>
+              <td>1.50%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金貼心豁免保險費附約</td>
+              <td><code>HZ1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>18.00%</td>
+              <td>7.20%</td>
+              <td>1.60%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>意醫非凡傷害醫療定期保險附約</td>
+              <td><code>XK1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>12</td>
+              <td>32.00%</td>
+              <td>12.80%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+              <td>14.00%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>豁免保險費附約</td>
+              <td><code>HA4</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>18.00%</td>
+              <td>7.20%</td>
+              <td>1.50%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+              <td>0.80%</td>
+            </tr>
+            <tr>
+              <td style='text-align: left; font-weight: bold;'>金放心美元豁免保險費附約</td>
+              <td><code>MC1</code></td>
+              <td>2024/09/01</td>
+              <td>-</td>
+              <td>10~14</td>
+              <td>18.00%</td>
+              <td>7.20%</td>
+              <td>1.60%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+              <td>0.50%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">遠雄人壽 共 9 款商品，首年最高實際佣金率為 21.20%</div>
+    </section>
+
+    <!-- Slide: Conclusion -->
+    <section data-background-image="images/ending.jpg" data-background-opacity="0.35" data-background-size="cover">
+      <div class="end-slide">
+        <h1 style="color:var(--accent2); margin-bottom: 0.5em;">家族辦公室財務洞察 (12年期)</h1>
+        <div style="font-size: 0.50em; color: #ddd; text-align: left; padding: 0 50px; line-height: 1.8;">
+          <ul>            <li>🏆 <strong>首年實際佣金率冠軍</strong>：由 <span class='highlight-text'>元大人壽 - 金傳家美元利率變動型終身壽險 (26.80%)</span> 奪得。</li>            <li>💼 <strong>元大人壽 最高</strong>：金傳家美元利率變動型終身壽險 (實際 FYC% 達 <strong>26.80%</strong>)</li>            <li>💼 <strong>全球人壽 最高</strong>：美富88利率變動型美元終身壽險(定額給付型) (實際 FYC% 達 <strong>22.40%</strong>)</li>            <li>💼 <strong>遠雄人壽 最高</strong>：傳富聚鑫利率變動型終身壽險 (實際 FYC% 達 <strong>21.20%</strong>)</li>            <li>💼 <strong>保誠人壽 最高</strong>：鑫發達外幣終身壽險(定額給付型) (實際 FYC% 達 <strong>20.40%</strong>)</li>
+          </ul>
+        </div>
+        <p class="tagline" style="margin-top: 1.5em; font-size: 0.6em; color: #999;">— 精準配置 · 穩健傳承 —</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    center: true,
+    progress: true,
+    controls: true,
+    slideNumber: 'c/t',
+    plugins: []
+  });
+</script>
+</body>
+</html>
